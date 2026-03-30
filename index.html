@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nithya C | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:radial-gradient(circle at top,#0f172a,#020617);color:#fff;overflow-x:hidden}
+
+/* cursor glow */
+body::before{
+ content:"";position:fixed;top:0;left:0;width:100%;height:100%;
+ pointer-events:none;background:radial-gradient(circle 200px at var(--x,50%) var(--y,50%),rgba(56,189,248,.15),transparent 60%);
+ z-index:0
+}
+
+header{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:20px 40px;background:rgba(255,255,255,0.05);
+ backdrop-filter:blur(12px);position:sticky;top:0;z-index:1000
+}
+header h1{color:#38bdf8}
+nav a{margin-left:20px;color:#fff;text-decoration:none;position:relative}
+nav a::after{
+ content:"";position:absolute;width:0;height:2px;background:#38bdf8;left:0;bottom:-5px;transition:.3s
+}
+nav a:hover::after{width:100%}
+
+.hero{
+ height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center
+}
+.hero h2{font-size:52px}
+.hero span{color:#38bdf8}
+.hero p{margin-top:10px;color:#94a3b8}
+
+.typing{border-right:2px solid #38bdf8;white-space:nowrap;overflow:hidden}
+
+.btn{
+ margin-top:25px;padding:12px 28px;border:none;border-radius:30px;
+ background:linear-gradient(45deg,#38bdf8,#0ea5e9);
+ cursor:pointer;transition:.4s
+}
+.btn:hover{transform:scale(1.1) rotate(1deg)}
+
+section{padding:100px 40px;position:relative;z-index:1}
+h2{margin-bottom:25px;color:#38bdf8}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px}
+
+.card{
+ background:rgba(255,255,255,0.05);
+ backdrop-filter:blur(15px);
+ padding:25px;border-radius:18px;
+ transition:.5s;transform:translateY(40px) scale(.95);opacity:0
+}
+.card.show{transform:translateY(0) scale(1);opacity:1}
+.card:hover{
+ transform:scale(1.07) rotateX(5deg);
+ box-shadow:0 20px 40px rgba(0,0,0,.5)
+}
+
+/* skill bars */
+.skill{margin:10px 0}
+.bar{height:8px;background:#1e293b;border-radius:10px;overflow:hidden}
+.fill{height:100%;background:#38bdf8;width:0;transition:2s}
+
+footer{text-align:center;padding:25px;background:#020617;color:#94a3b8}
+
+/* floating blobs */
+.blob{
+ position:absolute;width:300px;height:300px;border-radius:50%;filter:blur(120px);opacity:.3;animation:float 10s infinite alternate
+}
+.blob1{background:#38bdf8;top:10%;left:5%}
+.blob2{background:#0ea5e9;bottom:10%;right:5%}
+
+@keyframes float{
+ from{transform:translateY(0)}
+ to{transform:translateY(60px)}
+}
+
+</style>
+</head>
+
+<body>
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+
+<header>
+<h1>Nithya C</h1>
+<nav>
+<a href="#about">About</a>
+<a href="#projects">Projects</a>
+<a href="#skills">Skills</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<section class="hero">
+<h2>Hi, I'm <span>Nithya</span></h2>
+<p class="typing" id="typing"></p>
+<button class="btn" onclick="scrollToSection('contact')">Hire Me</button>
+</section>
+
+<section id="about">
+<h2>About Me</h2>
+<p>Creative Front-End Developer focused on smooth UI, animations and user experience.</p>
+</section>
+
+<section id="projects">
+<h2>Projects</h2>
+<div class="grid">
+<div class="card">
+<h3>Cloud Clocking System</h3>
+<p>Secure cloud-based system with authentication.</p>
+</div>
+<div class="card">
+<h3>Portfolio Website</h3>
+<p>Interactive UI with animations.</p>
+</div>
+</div>
+</section>
+
+<section id="skills">
+<h2>Skills</h2>
+<div class="skill">HTML<div class="bar"><div class="fill" style="width:90%"></div></div></div>
+<div class="skill">CSS<div class="bar"><div class="fill" style="width:85%"></div></div></div>
+<div class="skill">JavaScript<div class="bar"><div class="fill" style="width:80%"></div></div></div>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<p>Email: nithya114@gmail.com</p>
+<p>Phone: 9345300580</p>
+</section>
+
+<footer>
+<p>© 2026 Nithya C</p>
+</footer>
+
+<script>
+function scrollToSection(id){
+ document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+// cursor glow
+window.addEventListener('mousemove',e=>{
+ document.body.style.setProperty('--x',e.clientX+'px');
+ document.body.style.setProperty('--y',e.clientY+'px');
+});
+
+// typing effect
+const text="Front-End Developer | UI/UX Designer";
+let i=0;
+function type(){
+ if(i<text.length){
+  document.getElementById('typing').innerHTML+=text.charAt(i);
+  i++;setTimeout(type,50);
+ }
+}
+type();
+
+// scroll animation
+const cards=document.querySelectorAll('.card');
+window.addEventListener('scroll',()=>{
+ cards.forEach(card=>{
+  if(card.getBoundingClientRect().top<window.innerHeight-50){
+   card.classList.add('show');
+  }
+ });
+});
+
+// animate skill bars
+window.addEventListener('scroll',()=>{
+ document.querySelectorAll('.fill').forEach(el=>{
+  if(el.getBoundingClientRect().top<window.innerHeight){
+   el.style.width=el.style.width;
+  }
+ });
+});
+</script>
+
+</body>
+</html>
